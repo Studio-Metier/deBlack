@@ -108,11 +108,12 @@
 .year-mark i { width: .72em; height: .72em; border: .115em solid; border-radius: 50%; }
 
 /* Hero: the ring stands behind the cup like a sun coming up behind the counter, whose edge cuts it.
-   The cup moves down a little, so the ring's top clears the headline. */
+   Tighter above the headline, so with the ring's top showing the cup still sits as high as usual. */
 .is-new-year .hero { --color-surface-raised: var(--ny-abyss); --ring: min(29.7vw + 11.25rem, 38rem); }
-.is-new-year .hero-cups { margin-top: 4.5rem; }
-.hero-ring { position: absolute; z-index: -1; top: -3rem; left: 50%; width: var(--ring); aspect-ratio: 1; margin-left: calc(var(--ring) / -2); border: calc(var(--ring) * .055) solid var(--ny-aqua); border-radius: 50%; background: var(--ny-abyss); }
-.hero-year { grid-column: 1; grid-row: 2; align-self: start; justify-self: end; margin-top: 5rem; margin-right: calc((var(--ring) - 26rem) / 2 - 1rem); color: var(--ny-aqua); font: 700 min(27.8vw - 10rem, 15rem) / 1 var(--font-display); pointer-events: none; }
+.is-new-year .hero-inner { padding-top: clamp(var(--space-lg), 7vh, 5rem); }
+.is-new-year .hero-cups { margin-top: 1.9rem; }
+.hero-ring { position: absolute; z-index: -1; top: -1.8rem; left: 50%; width: var(--ring); aspect-ratio: 1; margin-left: calc(var(--ring) / -2); border: calc(var(--ring) * .055) solid var(--ny-aqua); border-radius: 50%; background: var(--ny-abyss); }
+.hero-year { grid-column: 1; grid-row: 2; align-self: start; justify-self: end; margin-top: 2.5rem; margin-right: calc((var(--ring) - 26rem) / 2 - 1rem); color: var(--ny-aqua); font: 700 min(27.8vw - 10rem, 15rem) / 1 var(--font-display); pointer-events: none; }
 .hero-year.is-end { grid-column: 3; justify-self: start; margin-right: 0; margin-left: calc((var(--ring) - 26rem) / 2 - 1rem); }
 :lang(km) .hero-year { font-size: min(21vw - 7.4rem, 12rem); } /* Khmer digits are wider */
 /* The hours and address stack, so the ring doesn't cover the street. */
@@ -121,8 +122,9 @@
   .is-new-year .hero-facts div + div { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 900px) {
-  .is-new-year .hero-cups { margin-top: 3rem; }
-  .hero-ring { --ring: calc(var(--cup) * 1.2); top: -1.5rem; }
+  .is-new-year .hero-inner { padding-top: var(--space-lg); }
+  .is-new-year .hero-cups { margin-top: 2.25rem; }
+  .hero-ring { --ring: calc(var(--cup) * 1.2); top: -1.4rem; }
   .hero-year, .hero-year.is-end { grid-column: 1; grid-row: 3; align-self: center; justify-self: start; margin: 0; font-size: clamp(2.8rem, 14.5vw, 8rem); }
   .hero-year.is-end { justify-self: end; margin-right: -.7rem; }
   :lang(km) .hero-year { font-size: clamp(2.2rem, 11vw, 6rem); }
