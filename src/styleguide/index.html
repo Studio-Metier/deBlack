@@ -238,6 +238,51 @@
         <div class="ds-pair" data-pair="concrete graphite"><b>Concrete on Graphite</b><p>Raised panels.</p><small></small></div>
       </div>
 
+      <p class="ds-label" id="new-year-colors">New Year 2027</p>
+      <p class="ds-lead">Aqua, the year's color, on the usual Carbon. Four of the others are the same hue, lighter or darker; Champagne is the one warm note. On the site from 27 December to 3 January only.</p>
+      <div class="ds-colors">
+        <div class="ds-color ds-on-light" style="background: var(--ny-aqua)">
+          <h3>Aqua</h3>
+          <dl><dt><code data-hex="ny-aqua"></code></dt><dt>The star</dt><dd>The 2027 and its ring, buttons, most fireworks, the ticket stub.</dd></dl>
+        </div>
+        <div class="ds-color ds-on-light" style="background: var(--ny-champagne)">
+          <h3>Champagne</h3>
+          <dl><dt><code data-hex="ny-champagne"></code></dt><dt>The warm note</dt><dd>Some fireworks, the wheel's pointer and its 70% prize. Always less of it than Aqua.</dd></dl>
+        </div>
+        <div class="ds-color ds-on-light" style="background: var(--ny-frost)">
+          <h3>Frost</h3>
+          <dl><dt><code data-hex="ny-frost"></code></dt><dt>The glint</dt><dd>Some fireworks; buttons under the pointer.</dd></dl>
+        </div>
+        <div class="ds-color ds-on-light" style="background: var(--ny-lagoon)">
+          <h3>Lagoon</h3>
+          <dl><dt><code data-hex="ny-lagoon"></code></dt><dt>The middle</dt><dd>Middle prizes. Carbon text only.</dd></dl>
+        </div>
+        <div class="ds-color ds-on-dark" style="background: var(--ny-deep)">
+          <h3>Deep</h3>
+          <dl><dt><code data-hex="ny-deep"></code></dt><dt>Behind white text</dt><dd>Prizes on the wheel; the year behind the menu title.</dd></dl>
+        </div>
+        <div class="ds-color ds-on-dark" style="background: var(--ny-abyss)">
+          <h3>Abyss</h3>
+          <dl><dt><code data-hex="ny-abyss"></code></dt><dt>The night</dt><dd>The darkest slices, inside the ring.</dd></dl>
+        </div>
+      </div>
+      <p class="ds-label">New Year: how much of each</p>
+      <div class="ds-share" aria-hidden="true">
+        <span style="flex: 70; background: var(--carbon); color: var(--concrete-70)">Carbon 70</span>
+        <span style="flex: 12; background: var(--ny-aqua); color: var(--carbon)">Aqua 12</span>
+        <span style="flex: 10; background: var(--ny-deep); color: var(--white)">Deep, Abyss 10</span>
+        <span style="flex: 5; background: var(--ny-champagne); color: var(--carbon)">5</span>
+        <span style="flex: 3; background: var(--ny-frost); color: var(--carbon)">3</span>
+      </div>
+      <p class="ds-label">New Year: allowed pairs</p>
+      <div class="ds-pairs">
+        <div class="ds-pair" data-pair="ny-aqua carbon"><b>Aqua on Carbon</b><p>The 2027.</p><small></small></div>
+        <div class="ds-pair" data-pair="ny-champagne carbon"><b>Champagne on Carbon</b><p>Small accents.</p><small></small></div>
+        <div class="ds-pair" data-pair="white ny-deep"><b>White on Deep</b><p>Wheel prizes.</p><small></small></div>
+        <div class="ds-pair" data-pair="white ny-abyss"><b>White on Abyss</b><p>Wheel prizes.</p><small></small></div>
+        <div class="ds-pair" data-pair="carbon ny-aqua"><b>Carbon on Aqua</b><p>The big prizes.</p><small></small></div>
+      </div>
+
     </section>
 
     <!-- 03 Type -->
@@ -312,7 +357,7 @@
       <p class="ds-note">One exception to "never a fly-in, never parallax", the owner's call: the homepage hero. On arrival the headline settles in, then the cup is set down: it rises about half its height from behind the hero's bottom edge in .55s and stops clean. While the page scrolls, the cup sinks back behind that edge, up to 30% of its height (22% until 15 Dec 2026), so headline and cup separate into layers; it never moves on its own. Since 15 Dec 2026 the headline also drifts up faster than the page (18vh over the first 70vh of scroll) and fades to 55%, so the two part further; scrolling back brings it home. Nothing else on the site does either.</p>
       <p class="ds-note">The same idea, smaller, in "Most ordered" (Cups look, phones and tablets, 15 Dec 2026, the owner's call): scrolling raises each cup from behind its row's bottom line, and scrolling back lowers it. Tied to the scroll, never a timer; skipped with reduced motion. On desktop the pointer lifts a cup half a rem off its shelf; a press pushes a cup down 2px. Both ease in over .15s and settle back over .32s, soft ease-out, so they glide rather than snap.</p>
       <p class="ds-note">Steam rises off the hero's coffee (owner's call, 13 Dec 2026): faint, warm off-white, drawn live by <code>steam.js</code>. It fades in once the cup has landed, passes behind the headline and the button, sinks with the cup, and stops drawing while off screen. With reduced motion, or without WebGL, there is no steam.</p>
-      <p class="ds-note">Seasonal looks (<code>seasons.js</code>, <code>seasons.css</code>; see one any day with <code>?season=christmas</code> or <code>?season=new-year</code>). New Year, 27 December to 3 January: gold and white lights, slow gold fireworks and the year beside the cup in the hero, gold glitter on the other pages, party hats, gold prizes and a gold ribbon. Christmas, 1 to 26 December: lights under the header that glow in turn, slow snow behind the top of each page (behind the whole menu), a red, green and gold wheel, a hat on the headline's first letter and the spin button, drifts and pine in the hero, snow on the homepage headline and the menu title, and a ribbon and bow on the prize ticket. The lights and snow loop, for the season only; with reduced motion they hang still. Its colors, <code>--xmas-red</code>, <code>--xmas-green</code>, <code>--season-gold</code> and the deep red and green behind white text, are used nowhere else.</p>
+      <p class="ds-note">Seasonal looks (<code>seasons.js</code>, <code>seasons.css</code>; see one any day with <code>?season=christmas</code> or <code>?season=new-year</code>). New Year, 27 December to 3 January: the cup is the zero of the year: an aqua ring behind it, the other digits beside it. The year also sits behind the menu title and on the prize ticket, a tear-off stub. Slow fireworks, an aqua line under the header, aqua buttons and wheel. No lights, hats or falling flakes: those are Christmas's. Christmas, 1 to 26 December: lights under the header that glow in turn, slow snow behind the top of each page (behind the whole menu), a red, green and gold wheel, a hat on the headline's first letter and the spin button, drifts and pine in the hero, snow on the homepage headline and the menu title, and a ribbon and bow on the prize ticket. The lights and snow loop, for the season only; with reduced motion they hang still. Its colors, <code>--xmas-red</code>, <code>--xmas-green</code>, <code>--season-gold</code> and the deep red and green behind white text, are used nowhere else.</p>
     </section>
 
     <!-- 05 Components -->

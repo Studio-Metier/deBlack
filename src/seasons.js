@@ -1,7 +1,7 @@
 // Seasonal looks, switched on and off by the date in Phnom Penh, every year (styles in seasons.css).
 // Christmas: colored lights, snow, snowy headlines, Santa hats, a red and green wheel.
-// New Year: gold and white lights, fireworks and the year in the hero, gold glitter, party hats.
-// Both dress the wheel's prize ticket as a gift. Loaded in <head> without defer, so the page is
+// New Year: the cup is the zero of the new year (a ring behind it, the other digits beside it), the
+// year on the menu title and on the prize ticket, fireworks, and aqua instead of white. Loaded in <head> without defer, so the page is
 // dressed before it is first drawn and nothing jumps. A block: classic scripts share one scope with
 // app.js.
 //
@@ -11,12 +11,14 @@
   // First and last day, both included. A season may run over the end of the year.
   const SEASONS = {
     christmas: { from: '12-01', to: '12-26', lights: ['red', 'gold', 'green', 'white'] },
-    'new-year': { from: '12-27', to: '01-03', lights: ['gold', 'white'] }
+    'new-year': { from: '12-27', to: '01-03' }
   };
-  const FALLING_IN = '.hero, .menu-page main, .spin-page, .not-found';
+  const SNOW_IN = '.hero, .menu-page main, .spin-page, .not-found';
+  const FIREWORKS_IN = '.hero, .spin-page, .not-found';
   const SNOWY_HEADINGS = '.hero h1, .menu-intro h1'; // snow on the letters
   const FLAKE_AREA = 6500; // one flake per this many square pixels: smaller = heavier snow
   const MAX_FLAKES = 130;
+  const SPARKLE = ['--ny-aqua', '--ny-aqua', '--ny-champagne', '--ny-frost']; // fireworks: Aqua twice, so it leads
   const ROCKET_EVERY = 1700; // milliseconds between fireworks
 
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
@@ -31,16 +33,16 @@
   if (season in SEASONS) {
     document.documentElement.classList.add('is-festive', `is-${season}`);
     document.addEventListener('DOMContentLoaded', () => {
-      const christmas = season === 'christmas';
-      hangLights(SEASONS[season].lights);
-      if (christmas) layDrifts();
-      else showYear();
-      document.fonts.ready.then(() => document.querySelectorAll(christmas ? SNOWY_HEADINGS : '.hero h1').forEach(heading =>
-        new ResizeObserver(() => dressLetters(heading, christmas)).observe(heading)));
-      document.querySelectorAll(FALLING_IN).forEach(section => {
-        if (!christmas && section.matches('.hero')) fireworks(section);
-        else letItFall(section, christmas);
-      });
+      if (season === 'christmas') {
+        hangLights(SEASONS.christmas.lights);
+        layDrifts();
+        document.fonts.ready.then(() => document.querySelectorAll(SNOWY_HEADINGS).forEach(heading =>
+          new ResizeObserver(() => dressLetters(heading)).observe(heading)));
+        document.querySelectorAll(SNOW_IN).forEach(letItSnow);
+      } else {
+        showYear();
+        document.querySelectorAll(FIREWORKS_IN).forEach(fireworks);
+      }
     });
   }
 
@@ -56,14 +58,18 @@
     }
   }
 
-  // New Year, homepage hero: the year in two halves, one on each side of the cup. In December it is
-  // the year about to start. Khmer pages use Khmer digits.
+  // New Year: the year, in December the one about to start. Its second digit, the zero, is a ring: in
+  // the hero it stands behind the cup, with the other digits on both sides. On the menu title and the
+  // prize ticket the year is one mark. Khmer pages use Khmer digits.
   function showYear() {
-    const inner = document.querySelector('.hero-inner');
-    if (!inner) return;
     let year = String(Number(parts.year) + (parts.month === '12' ? 1 : 0));
     if (document.documentElement.lang === 'km') year = year.replace(/\d/g, digit => '០១២៣៤៥៦៧៨៩'[digit]);
-    inner.insertAdjacentHTML('beforeend', `<span class="hero-year" aria-hidden="true">${year.slice(0, 2)}</span><span class="hero-year is-end" aria-hidden="true">${year.slice(2)}</span>`);
+    const mark = `<span class="year-mark" aria-hidden="true">${year[0]}<i></i>${year.slice(2)}</span>`;
+    document.querySelector('.menu-intro')?.insertAdjacentHTML('beforeend', mark);
+    document.querySelector('.spin-greeting[data-season="new-year"]')?.insertAdjacentHTML('afterbegin', mark);
+    document.querySelector('.hero-cups')?.insertAdjacentHTML('afterbegin', '<span class="hero-ring" aria-hidden="true"></span>');
+    document.querySelector('.hero-inner')?.insertAdjacentHTML('beforeend',
+      `<span class="hero-year" aria-hidden="true">${year[0]}</span><span class="hero-year is-end" aria-hidden="true">${year.slice(2)}</span>`);
   }
 
   // Christmas, homepage hero: drifts at the cup's foot (the pine branches are CSS).
@@ -82,7 +88,7 @@
   // unseen, finds their top edge column by column, and lays a soft cap on each stretch that is flat
   // enough to hold snow. Works for any words, language or size. Canvas and hat are inside the
   // heading, so they move with it.
-  function dressLetters(heading, snowy) {
+  function dressLetters(heading) {
     heading.querySelector('.letter-snow')?.remove();
     const style = getComputedStyle(heading);
     const size = parseFloat(style.fontSize);
@@ -142,7 +148,6 @@
         return -1;
       });
       hatY ??= Math.min(...tops.slice(Math.floor(firstX * ratio), Math.ceil((firstX + first.width) * ratio)).filter(top => top >= 0)) / ratio - pad;
-      if (!snowy) continue;
       let start = 0;
       for (let x = 1; x <= width; x++) {
         // Compared a few pixels apart, so the steps of a curve don't read as cliffs.
@@ -170,7 +175,7 @@
     ink.globalCompositeOperation = 'source-in';
     ink.fillStyle = '#fff';
     ink.fillRect(0, 0, width, height);
-    if (snowy) heading.append(snow);
+    heading.append(snow);
 
     if (!heading.closest('.hero')) return;
     const hat = heading.querySelector('.letter-hat') ?? document.createElement('span');
@@ -204,8 +209,14 @@
       ${colors.map(color => `<g class="light-${color}">${bulbs[color]}</g>`).join('')}</svg></div>`);
   }
 
-  // Snow at Christmas, gold glitter at New Year: slow flakes behind the section's words and pictures.
-  function letItFall(section, snow) {
+  // Any one of New Year's colors.
+  function sparkle() {
+    const token = SPARKLE[Math.floor(Math.random() * SPARKLE.length)];
+    return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  }
+
+  // Christmas: slow snowflakes behind the section's words and pictures.
+  function letItSnow(section) {
     // x and y are 0..1 of the section, so a resize keeps the flakes spread out.
     const flakes = Array.from({ length: MAX_FLAKES }, () => {
       const near = Math.random() ** 2; // most flakes are far away: small, faint and slow
@@ -220,19 +231,16 @@
       for (const flake of flakes.slice(0, count)) {
         const x = flake.x * width + Math.sin(time / 1800 + flake.sway) * 10;
         const y = flake.y * (height + 10) - 5;
-        // Glitter turns as it falls, so it narrows to a line and catches the light again.
-        const turn = snow ? 1 : Math.abs(Math.cos(time / 700 + flake.sway));
-        context.globalAlpha = flake.alpha * (0.4 + 0.6 * turn);
+        context.globalAlpha = flake.alpha;
         context.beginPath();
-        if (snow) context.arc(x, y, flake.radius, 0, Math.PI * 2);
-        else context.ellipse(x, y, flake.radius * Math.max(0.2, turn), flake.radius * 1.3, flake.sway, 0, Math.PI * 2);
+        context.arc(x, y, flake.radius, 0, Math.PI * 2);
         context.fill();
       }
     });
   }
 
-  // New Year, homepage hero: one firework at a time, gold or white, in the sky behind the headline
-  // and the cup. Soft and unhurried: a thin trail up, a burst of sparks that slows, falls and fades.
+  // New Year: one firework at a time in the sky behind everything
+  // else. Soft and unhurried: a thin trail up, a burst of sparks that slows, falls and fades.
   function fireworks(section) {
     const RISE = 0.8; // seconds
     const GLOW = 2.4;
@@ -242,7 +250,7 @@
       const reach = Math.min(170, Math.max(70, width * 0.11)) * (0.7 + Math.random() * 0.5);
       const sky = Math.min(height, innerHeight);
       return {
-        time, x: width * (0.06 + Math.random() * 0.88), y: sky * (0.16 + Math.random() * 0.38), white: Math.random() < 0.35,
+        time, x: width * (0.06 + Math.random() * 0.88), y: sky * (0.16 + Math.random() * 0.38), color: sparkle(),
         sparks: Array.from({ length: 54 }, (_, i) => {
           const angle = i / 54 * Math.PI * 2 + Math.random() * 0.1;
           const speed = reach * (i % 3 ? 0.85 + Math.random() * 0.15 : 0.45 + Math.random() * 0.15);
@@ -250,7 +258,7 @@
         })
       };
     };
-    backdrop(section, ({ context, width, height, time, still, color }) => {
+    backdrop(section, ({ context, width, height, time, still }) => {
       if (still) {
         // Three bursts, frozen half open.
         rockets = [0.1, 0.8, 0.94].map((x, i) => Object.assign(launch(time - 1500, width, height), { x: width * x, y: Math.min(height, innerHeight) * [0.3, 0.22, 0.48][i] }));
@@ -262,7 +270,7 @@
       context.lineCap = 'round';
       for (const rocket of rockets) {
         const age = (time - rocket.time) / 1000;
-        context.strokeStyle = rocket.white ? '#fff' : color;
+        context.strokeStyle = rocket.color;
         if (age < RISE) {
           const climb = t => rocket.y + Math.min(height, innerHeight) * 0.16 * (1 - Math.min(1, t / RISE)) ** 2;
           context.globalAlpha = 0.5 * (1 - age / RISE) + 0.15;
@@ -303,7 +311,7 @@
     function draw(time, seconds) {
       context.clearRect(0, 0, width, height);
       context.fillStyle = color;
-      paint({ context, width, height, time, seconds, color, still: reduced.matches });
+      paint({ context, width, height, time, seconds, still: reduced.matches });
     }
     function step(time) {
       const seconds = Math.min((time - last) / 1000, 0.05); // no leap after a pause

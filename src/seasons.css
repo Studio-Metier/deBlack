@@ -1,6 +1,6 @@
 /* Seasonal looks. seasons.js adds .is-festive and .is-christmas or .is-new-year to <html> on the
    season's days; on other days nothing here shows. Shared parts first, then each season. Colors are
-   the --xmas-* and --season-gold tokens in styles.css. */
+   the --xmas-*, --season-gold and --ny-* tokens in styles.css. */
 
 /* Lights: hang from the header's bottom edge, over the top of the page. */
 .lights { position: absolute; top: 100%; inset-inline: 0; height: 3rem; overflow: hidden; pointer-events: none; }
@@ -26,45 +26,54 @@
 }
 @keyframes light-twinkle { 50% { opacity: .5; } }
 
-/* Snow, glitter or fireworks: behind everything in their section. */
+/* Snow or fireworks: behind everything in their section. */
 .is-festive :is(.hero, .menu-page main, .spin-page, .not-found) { position: relative; isolation: isolate; }
 .backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--white); pointer-events: none; }
-.is-new-year .backdrop { color: var(--season-gold); }
 /* The menu is many screens long, so its canvas fills the window and stays put while the drinks scroll
    over it. The clip keeps it off the footer. */
-.is-festive .menu-page main { clip-path: inset(0); }
-.is-festive .menu-intro { background: none; }
+.is-christmas .menu-page main { clip-path: inset(0); }
+.is-christmas .menu-intro { background: none; }
 .menu-page .backdrop { position: fixed; height: 100lvh; }
 
 /* Room for the lights above the first words. */
-.is-festive .hero-inner { padding-top: clamp(3.5rem, 9vh, 6rem); }
-.is-festive .menu-intro-inner { padding-top: 4rem; }
-.is-festive .spin-page { padding-top: 4rem; }
+.is-christmas .hero-inner { padding-top: clamp(3.5rem, 9vh, 6rem); }
+.is-christmas .menu-intro-inner { padding-top: 4rem; }
+.is-christmas .spin-page { padding-top: 4rem; }
 
-/* Wheel: the bigger prizes are gold, brighter as the prize grows. The everyday ones are green and red
-   at Christmas, and keep their usual black and grey at New Year. */
-.is-festive {
+/* Wheel, lighter as the prize grows. Christmas: green and red for the everyday prizes, then gold. */
+.is-christmas {
+  --prize-10: var(--xmas-green-deep);
+  --prize-15: var(--xmas-red-deep);
   --prize-30: color-mix(in srgb, var(--season-gold) 40%, var(--carbon));
   --prize-40: color-mix(in srgb, var(--season-gold) 48%, var(--carbon));
   --prize-50: color-mix(in srgb, var(--season-gold) 56%, var(--carbon));
   --prize-60: var(--season-gold);
 }
-.is-christmas { --prize-10: var(--xmas-green-deep); --prize-15: var(--xmas-red-deep); }
-/* The floating button's little wheel: a peppermint at Christmas, gold at New Year. */
-.is-new-year .spin-float span { background: repeating-conic-gradient(var(--carbon) 0 45deg, var(--season-gold) 0 90deg); }
+/* New Year: from Abyss up to white. 50% is too light for white text here. */
+.is-new-year {
+  --prize-10: var(--ny-abyss);
+  --prize-15: color-mix(in srgb, var(--ny-deep) 60%, var(--ny-abyss));
+  --prize-30: var(--ny-deep);
+  --prize-40: color-mix(in srgb, var(--ny-lagoon) 45%, var(--ny-deep));
+  --prize-50: var(--ny-lagoon);
+  --prize-60: var(--ny-aqua);
+  --prize-70: var(--ny-champagne);
+}
+.is-new-year .wheel-slice[data-value="50"] text { fill: var(--carbon); }
+/* The floating button's little wheel: a peppermint at Christmas, aqua at New Year. */
+.is-new-year .spin-float span { background: repeating-conic-gradient(var(--carbon) 0 45deg, var(--ny-aqua) 0 90deg); }
 .is-christmas .spin-float span { border-color: var(--xmas-red); background: repeating-conic-gradient(var(--xmas-red) 0 45deg, var(--white) 0 90deg); }
-/* And the button wears a hat on its top left corner, flopping outwards. It is on the button, not the
+/* At Christmas the button wears a hat on its top left corner, flopping outwards. It is on the button, not the
    little wheel, so it wiggles with the button but doesn't spin. */
-.is-festive .spin-float::after { content: ""; position: absolute; top: -1.15rem; left: -.6rem; width: 2.6rem; aspect-ratio: 124 / 96; transform: rotate(-24deg) scaleX(-1); background: url("/img/santa-hat.svg") center / contain no-repeat; pointer-events: none; }
+.is-christmas .spin-float::after { content: ""; position: absolute; top: -1.15rem; left: -.6rem; width: 2.6rem; aspect-ratio: 124 / 96; transform: rotate(-24deg) scaleX(-1); background: url("/img/santa-hat.svg") center / contain no-repeat; pointer-events: none; }
 
-/* Prize ticket wrapped as a gift: a ribbon along the top, with a bow. */
+/* Christmas: prize ticket wrapped as a gift: a ribbon along the top, with a bow. */
 .spin-greeting { display: none; }
-.is-christmas .spin-greeting[data-season="christmas"], .is-new-year .spin-greeting[data-season="new-year"] { display: block; margin-bottom: var(--space-2xs); font-weight: 700; }
+.is-christmas .spin-greeting[data-season="christmas"] { display: block; margin-bottom: var(--space-2xs); font-weight: 700; }
 .is-christmas .spin-greeting { color: var(--xmas-red-deep); }
 .is-christmas { --ribbon: var(--xmas-red-deep); --bow: url("/img/ribbon-bow.svg"); }
-.is-new-year { --ribbon: var(--season-gold); --bow: url("/img/ribbon-bow-gold.svg"); }
-.is-festive .spin-ticket { position: relative; margin-top: 1.75rem; padding-top: 4.25rem; background-image: linear-gradient(var(--ribbon), var(--ribbon)); background-size: 100% 1rem; background-position: 0 .75rem; background-repeat: no-repeat; }
-.is-festive .spin-ticket::before { content: ""; position: absolute; top: -1rem; left: 50%; width: 7.5rem; aspect-ratio: 140 / 84; translate: -50% 0; background: var(--bow) center / contain no-repeat; }
+.is-christmas .spin-ticket { position: relative; margin-top: 1.75rem; padding-top: 4.25rem; background-image: linear-gradient(var(--ribbon), var(--ribbon)); background-size: 100% 1rem; background-position: 0 .75rem; background-repeat: no-repeat; }
+.is-christmas .spin-ticket::before { content: ""; position: absolute; top: -1rem; left: 50%; width: 7.5rem; aspect-ratio: 140 / 84; translate: -50% 0; background: var(--bow) center / contain no-repeat; }
 
 /* Homepage hero (seasons.js adds the elements). */
 
@@ -80,22 +89,60 @@
 @media (max-width: 900px) { .hero-drift { grid-row: 3; } }
 
 /* Snow on the letters of the homepage headline and the menu's title. The thin shadow keeps it visible on the white line. */
-.is-festive .menu-intro h1 { position: relative; }
+.is-christmas .menu-intro h1 { position: relative; }
 .letter-snow { position: absolute; left: 0; width: 100%; pointer-events: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .45)); }
 
 /* Hat on the headline's first letter. seasons.js puts left/top on the letter's top edge; the
    translate and origin bring the middle of the hat's brim to that point. Moves with the headline. */
 .letter-hat { position: absolute; z-index: 1; width: .72em; aspect-ratio: 124 / 96; translate: -54% -72%; transform: rotate(-20deg) scaleX(-1); transform-origin: 54% 80%; background: url("/img/santa-hat-large.svg") center / contain no-repeat; pointer-events: none; }
 
-/* New Year: party hats instead, upright cones, so their own size and balance point. */
-.is-new-year .spin-float::after { top: -1.6rem; left: -.15rem; width: 1.75rem; aspect-ratio: 80 / 100; transform: rotate(-24deg); background-image: url("/img/party-hat.svg"); }
-.is-new-year .letter-hat { width: .48em; aspect-ratio: 80 / 100; translate: -50% -84%; transform: rotate(-18deg); transform-origin: 50% 88%; background-image: url("/img/party-hat.svg"); }
+/* New Year --------------------------------------------------------------------
+   The cup is the zero of the new year. Aqua takes over from White as the one thing to notice. */
+.is-new-year { --button-bg: var(--ny-aqua); --button-hover: var(--ny-frost); }
+.is-new-year .site-header { border-bottom: 3px solid var(--ny-aqua); }
+.is-new-year .wheel-rim, .is-new-year .wheel-hub { stroke: var(--ny-aqua); }
+.is-new-year .wheel-pointer { border-top-color: var(--ny-champagne); }
 
-/* New Year: the year in two halves, beside the cup. Above the hours and the button on desktop. */
-.hero-year { grid-column: 1; grid-row: 2; align-self: start; justify-self: end; margin-top: 1rem; color: var(--season-gold); font: 700 clamp(7rem, 14vw, 15rem) / 1 var(--font-display); pointer-events: none; }
-.hero-year.is-end { grid-column: 3; justify-self: start; }
-@media (max-width: 900px) {
-  .hero-year, .hero-year.is-end { grid-column: 1; grid-row: 3; align-self: center; justify-self: start; margin: 0; font-size: clamp(3rem, 16vw, 8rem); }
-  .hero-year.is-end { justify-self: end; }
-  :lang(km) .hero-year { font-size: clamp(2.4rem, 12.5vw, 6.5rem); } /* Khmer digits are wider */
+/* The year as one mark; <i> is the zero, a ring as heavy as the digits. */
+.year-mark { display: inline-flex; align-items: center; gap: .05em; font: 700 1em / 1 var(--font-display); }
+.year-mark i { width: .72em; height: .72em; border: .115em solid; border-radius: 50%; }
+
+/* Hero: the ring stands behind the cup like a sun coming up behind the counter, whose edge cuts it.
+   The cup moves down a little, so the ring's top clears the headline. */
+.is-new-year .hero { --color-surface-raised: var(--ny-abyss); --ring: min(29.7vw + 11.25rem, 38rem); }
+.is-new-year .hero-cups { margin-top: 4.5rem; }
+.hero-ring { position: absolute; z-index: -1; top: -3rem; left: 50%; width: var(--ring); aspect-ratio: 1; margin-left: calc(var(--ring) / -2); border: calc(var(--ring) * .055) solid var(--ny-aqua); border-radius: 50%; background: var(--ny-abyss); }
+.hero-year { grid-column: 1; grid-row: 2; align-self: start; justify-self: end; margin-top: 5rem; margin-right: calc((var(--ring) - 26rem) / 2 - 1rem); color: var(--ny-aqua); font: 700 min(27.8vw - 10rem, 15rem) / 1 var(--font-display); pointer-events: none; }
+.hero-year.is-end { grid-column: 3; justify-self: start; margin-right: 0; margin-left: calc((var(--ring) - 26rem) / 2 - 1rem); }
+:lang(km) .hero-year { font-size: min(21vw - 7.4rem, 12rem); } /* Khmer digits are wider */
+/* The hours and address stack, so the ring doesn't cover the street. */
+@media (min-width: 901px) {
+  .is-new-year .hero-facts { flex-direction: column; gap: var(--space-sm); }
+  .is-new-year .hero-facts div + div { padding-left: 0; border-left: 0; }
 }
+@media (max-width: 900px) {
+  .is-new-year .hero-cups { margin-top: 3rem; }
+  .hero-ring { --ring: calc(var(--cup) * 1.2); top: -1.5rem; }
+  .hero-year, .hero-year.is-end { grid-column: 1; grid-row: 3; align-self: center; justify-self: start; margin: 0; font-size: clamp(2.8rem, 14.5vw, 8rem); }
+  .hero-year.is-end { justify-self: end; margin-right: -.7rem; }
+  :lang(km) .hero-year { font-size: clamp(2.2rem, 11vw, 6rem); }
+}
+/* On arrival the ring comes up just before the cup is set down. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ring { animation: ring-rise .7s var(--ease-settle) both; }
+  .hero-year { animation: hero-settle var(--duration-slow) var(--ease-settle) .3s both; }
+}
+@keyframes ring-rise { from { opacity: 0; translate: 0 30%; } }
+
+/* Menu: the year, large and dark, behind the title and cut off by its strip. */
+.is-new-year .menu-intro { position: relative; isolation: isolate; overflow: hidden; }
+.menu-intro .year-mark { position: absolute; z-index: -1; right: var(--gutter); top: 50%; translate: 0 -50%; color: var(--ny-deep); font-size: clamp(8rem, 19vw, 17rem); }
+@media (max-width: 700px) { .menu-intro .year-mark { right: -1.5rem; color: var(--ny-abyss); } }
+
+/* Prize ticket: a tear-off stub with the year on top, a dashed line and a notch on each side. */
+.is-new-year .spin-ticket { padding-top: 0; }
+.is-new-year .spin-greeting[data-season="new-year"] { position: relative; display: grid; justify-items: center; gap: var(--space-3xs); margin: 0 calc(-1 * var(--space-md)) var(--space-md); padding: var(--space-sm); border-bottom: 2px dashed var(--carbon); border-radius: var(--radius) var(--radius) 0 0; background: var(--ny-aqua); font-weight: 700; }
+.spin-greeting .year-mark { font-size: 3.5rem; }
+.is-new-year .spin-greeting::before, .is-new-year .spin-greeting::after { content: ""; position: absolute; bottom: -.7rem; left: -.65rem; width: 1.3rem; aspect-ratio: 1; border-radius: 50%; background: var(--carbon); }
+.is-new-year .spin-greeting::after { left: auto; right: -.65rem; }
+@media (max-width: 700px) { .is-new-year .spin-greeting[data-season="new-year"] { margin-inline: calc(-1 * var(--space-sm)); } }

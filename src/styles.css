@@ -105,13 +105,21 @@
   --prize-80: var(--white);
 
   /* Christmas and New Year (seasons.css): the only other colors, shown on the days set in
-     seasons.js. New Year uses only the gold. The deep
+     seasons.js. --season-gold is Christmas's too. The deep
      ones carry white text. */
   --xmas-red: #e5383b;
   --xmas-green: #35a862;
   --season-gold: #f2b544;
   --xmas-red-deep: #a3222a;
   --xmas-green-deep: #17573a;
+  /* New Year 2027: Aqua is the year's color, the rest are the same hue lighter and darker, plus one
+     warm note. Lagoon takes Carbon text; Deep and Abyss take white. */
+  --ny-aqua: #85ced1;
+  --ny-frost: #daf0f1;
+  --ny-lagoon: #3e9598;
+  --ny-deep: #266164;
+  --ny-abyss: #173436;
+  --ny-champagne: #efd9a7;
 
   /* Type */
   --font-display: "Nunito Sans", "Kantumruy Pro", "Avenir Next", Avenir, system-ui, sans-serif;

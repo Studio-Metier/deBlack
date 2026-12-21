@@ -1,6 +1,6 @@
-const CACHE = 'deblack-street208-v175';
+const CACHE = 'deblack-street208-v176';
 const OFFLINE_FILES = [
-  '/', '/menu/', '/spin/', '/km/', '/km/menu/', '/km/spin/', '/styles.css', '/app.js', '/steam.js', '/seasons.js', '/seasons.css', '/img/party-hat.svg', '/img/ribbon-bow-gold.svg', '/img/santa-hat.svg', '/img/santa-hat-large.svg', '/img/pine.svg', '/img/ribbon-bow.svg', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-grid.css',
+  '/', '/menu/', '/spin/', '/km/', '/km/menu/', '/km/spin/', '/styles.css', '/app.js', '/steam.js', '/seasons.js', '/seasons.css', '/img/santa-hat.svg', '/img/santa-hat-large.svg', '/img/pine.svg', '/img/ribbon-bow.svg', '/spin.js', '/menu-cups.css', '/menu-cups.js', '/menu-grid.css',
   '/favicon.svg', '/icon-192.png', '/img/logo/de-black-coffee.svg', '/img/logo/black-white.svg',
   '/fonts/nunito-sans-700.woff2', '/fonts/dm-sans.woff2', '/fonts/kantumruy-pro.woff2', '/fonts/kantumruy-pro-switch.woff2',
   '/img/hero-cup.webp',
