@@ -112,14 +112,13 @@
   --season-gold: #f2b544;
   --xmas-red-deep: #a3222a;
   --xmas-green-deep: #17573a;
-  /* New Year 2027: Aqua is the year's color, the rest are the same hue lighter and darker, plus one
-     warm note. Lagoon takes Carbon text; Deep and Abyss take white. */
+  /* New Year 2027: Aqua is the year's color, Crema (the foam in the hero's cup photo) is
+     growth, after the turn; the rest are Aqua's hue lighter and darker. Deep and Abyss take white. */
   --ny-aqua: #85ced1;
   --ny-frost: #daf0f1;
-  --ny-lagoon: #3e9598;
   --ny-deep: #266164;
   --ny-abyss: #173436;
-  --ny-champagne: #efd9a7;
+  --ny-crema: #e0b070;
 
   /* Type */
   --font-display: "Nunito Sans", "Kantumruy Pro", "Avenir Next", Avenir, system-ui, sans-serif;
@@ -436,6 +435,7 @@ body:has(.spin-float) .site-footer { padding-bottom: 5rem; }
 /* Prize ticket (spin page). Sits on paper. */
 .spin-ticket { width: min(100%, 26rem); padding: var(--space-md); border-radius: var(--radius); line-height: var(--leading-body); }
 .spin-ticket h2 { margin: 0 0 var(--space-2xs); line-height: 1; }
+.spin-ticket h2 strong { font-weight: inherit; }
 .spin-ticket-menu { margin: var(--space-sm) auto 0; }
 .spin-follow { margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--color-line); }
 .spin-follow p { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }

@@ -49,17 +49,13 @@
   --prize-50: color-mix(in srgb, var(--season-gold) 56%, var(--carbon));
   --prize-60: var(--season-gold);
 }
-/* New Year: from Abyss up to white. 50% is too light for white text here. */
-.is-new-year {
-  --prize-10: var(--ny-abyss);
-  --prize-15: color-mix(in srgb, var(--ny-deep) 60%, var(--ny-abyss));
-  --prize-30: var(--ny-deep);
-  --prize-40: color-mix(in srgb, var(--ny-lagoon) 45%, var(--ny-deep));
-  --prize-50: var(--ny-lagoon);
-  --prize-60: var(--ny-aqua);
-  --prize-70: var(--ny-champagne);
-}
+/* New Year: two dark tones take turns, whatever the prize, the big prizes (50% and up) are
+   Aqua and the biggest, 80%, is Crema. After a spin those go dark too, so the prize is the only light slice. */
+.is-new-year .wheel-slice { --tone: var(--ny-abyss); --prize-10: var(--tone); --prize-15: var(--tone); --prize-30: var(--tone); --prize-40: var(--tone); --prize-50: var(--ny-aqua); --prize-60: var(--ny-aqua); --prize-70: var(--ny-aqua); --prize-80: var(--ny-crema); }
+.is-new-year .wheel-slice:nth-child(even) { --tone: var(--ny-deep); }
 .is-new-year .wheel-slice[data-value="50"] text { fill: var(--carbon); }
+.is-new-year .wheel-face:has(.is-winner) .wheel-slice { --prize-50: var(--tone); --prize-60: var(--tone); --prize-70: var(--tone); --prize-80: var(--tone); }
+.is-new-year .wheel-face:has(.is-winner) .wheel-slice:not(.is-winner) text { fill: var(--white); }
 /* The floating button's little wheel: a peppermint at Christmas, aqua at New Year. */
 .is-new-year .spin-float span { background: repeating-conic-gradient(var(--carbon) 0 45deg, var(--ny-aqua) 0 90deg); }
 .is-christmas .spin-float span { border-color: var(--xmas-red); background: repeating-conic-gradient(var(--xmas-red) 0 45deg, var(--white) 0 90deg); }
@@ -97,26 +93,29 @@
 .letter-hat { position: absolute; z-index: 1; width: .72em; aspect-ratio: 124 / 96; translate: -54% -72%; transform: rotate(-20deg) scaleX(-1); transform-origin: 54% 80%; background: url("/img/santa-hat-large.svg") center / contain no-repeat; pointer-events: none; }
 
 /* New Year --------------------------------------------------------------------
-   The cup is the zero of the new year. Aqua takes over from White as the one thing to notice. */
+   Aqua takes over from White as the one thing to notice. */
 .is-new-year { --button-bg: var(--ny-aqua); --button-hover: var(--ny-frost); }
 .is-new-year .site-header { border-bottom: 3px solid var(--ny-aqua); }
 .is-new-year .wheel-rim, .is-new-year .wheel-hub { stroke: var(--ny-aqua); }
-.is-new-year .wheel-pointer { border-top-color: var(--ny-champagne); }
+.is-new-year .wheel-pointer { border-top-color: var(--ny-crema); }
 
-/* The year as one mark; <i> is the zero, a ring as heavy as the digits. */
-.year-mark { display: inline-flex; align-items: center; gap: .05em; font: 700 1em / 1 var(--font-display); }
-.year-mark i { width: .72em; height: .72em; border: .115em solid; border-radius: 50%; }
+.year-mark { font: 700 1em / 1 var(--font-display); }
 
-/* Hero: the ring stands behind the cup like a sun coming up behind the counter, whose edge cuts it.
-   Tighter above the headline, so with the ring's top showing the cup still sits as high as usual. */
-.is-new-year .hero { --color-surface-raised: var(--ny-abyss); --ring: min(29.7vw + 11.25rem, 38rem); }
+/* Hero: "20" and "27" beside the cup, and the curve (drawCurve in seasons.js).
+   Tighter above the headline and looser under it, so the cup still sits as high as usual. */
+.is-new-year .hero { --color-surface-raised: var(--ny-abyss); --beside: min(13.65vw - 6.825rem, 6.5rem); }
 .is-new-year .hero-inner { padding-top: clamp(var(--space-lg), 7vh, 5rem); }
 .is-new-year .hero-cups { margin-top: 1.9rem; }
-.hero-ring { position: absolute; z-index: -1; top: -1.8rem; left: 50%; width: var(--ring); aspect-ratio: 1; margin-left: calc(var(--ring) / -2); border: calc(var(--ring) * .055) solid var(--ny-aqua); border-radius: 50%; background: var(--ny-abyss); }
-.hero-year { grid-column: 1; grid-row: 2; align-self: start; justify-self: end; margin-top: 2.5rem; margin-right: calc((var(--ring) - 26rem) / 2 - 1rem); color: var(--ny-aqua); font: 700 min(27.8vw - 10rem, 15rem) / 1 var(--font-display); pointer-events: none; }
-.hero-year.is-end { grid-column: 3; justify-self: start; margin-right: 0; margin-left: calc((var(--ring) - 26rem) / 2 - 1rem); }
-:lang(km) .hero-year { font-size: min(21vw - 7.4rem, 12rem); } /* Khmer digits are wider */
-/* The hours and address stack, so the ring doesn't cover the street. */
+.curve { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.curve-stroke { fill: url(#curve-color); } /* Aqua going in behind the cup, Crema coming out */
+/* The pen's line, in the mask: white uncovers. */
+.curve-pen { fill: none; stroke: #fff; stroke-dasharray: 1; }
+.curve-in { stop-color: var(--ny-aqua); }
+.curve-out { stop-color: var(--ny-crema); }
+.hero-year { grid-column: 1; grid-row: 2; align-self: start; justify-self: end; margin-top: max(1.5rem, 9rem - 8vw); margin-right: var(--beside); color: var(--ny-aqua); font: 700 min(27.8vw - 10rem, 13.5rem) / 1 var(--font-display); pointer-events: none; }
+.hero-year.is-end { grid-column: 3; justify-self: start; margin-right: 0; margin-left: var(--beside); }
+:lang(km) .hero-year { font-size: min(21vw - 7.4rem, 11rem); } /* Khmer digits are wider */
+/* The hours and address stack, so the curve doesn't cross the street. */
 @media (min-width: 901px) {
   .is-new-year .hero-facts { flex-direction: column; gap: var(--space-sm); }
   .is-new-year .hero-facts div + div { padding-left: 0; border-left: 0; }
@@ -124,27 +123,81 @@
 @media (max-width: 900px) {
   .is-new-year .hero-inner { padding-top: var(--space-lg); }
   .is-new-year .hero-cups { margin-top: 2.25rem; }
-  .hero-ring { --ring: calc(var(--cup) * 1.2); top: -1.4rem; }
-  .hero-year, .hero-year.is-end { grid-column: 1; grid-row: 3; align-self: center; justify-self: start; margin: 0; font-size: clamp(2.8rem, 14.5vw, 8rem); }
+  .hero-year, .hero-year.is-end { grid-column: 1; grid-row: 3; align-self: center; justify-self: start; margin: 0; font-size: clamp(2.5rem, 12.5vw, 8rem); }
   .hero-year.is-end { justify-self: end; margin-right: -.7rem; }
-  :lang(km) .hero-year { font-size: clamp(2.2rem, 11vw, 6rem); }
+  :lang(km) .hero-year { font-size: clamp(2rem, 10vw, 6rem); }
 }
-/* On arrival the ring comes up just before the cup is set down. */
+/* A digit that changes: last year's lies over it, one line up, cut off. */
+.year-roll { display: inline-block; position: relative; clip-path: inset(0 -.1em); }
+.year-roll span { display: inline-block; }
+.year-last { position: absolute; left: 0; top: 0; translate: 0 -100%; }
+/* On arrival, once the cup is down, a pen draws the curve: slowly down, a short hold behind the cup,
+   then fast up and out. As it passes the digits, last year rolls over to this one. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-ring { animation: ring-rise .7s var(--ease-settle) both; }
+  .curve-pen { animation: pen-draw 1.6s .5s both; }
   .hero-year { animation: hero-settle var(--duration-slow) var(--ease-settle) .3s both; }
+  .year-last { animation: year-out .8s var(--ease-settle) 1.5s both; }
+  .year-next { animation: year-in .8s var(--ease-settle) 1.5s both; }
 }
-@keyframes ring-rise { from { opacity: 0; translate: 0 30%; } }
+@keyframes pen-draw {
+  from { stroke-dashoffset: 1; animation-timing-function: ease-in-out; }
+  38% { stroke-dashoffset: .77; animation-timing-function: linear; }
+  50% { stroke-dashoffset: .7; animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes year-out { from { translate: 0; } }
+@keyframes year-in { from { translate: 0 100%; } }
 
 /* Menu: the year, large and dark, behind the title and cut off by its strip. */
 .is-new-year .menu-intro { position: relative; isolation: isolate; overflow: hidden; }
-.menu-intro .year-mark { position: absolute; z-index: -1; right: var(--gutter); top: 50%; translate: 0 -50%; color: var(--ny-deep); font-size: clamp(8rem, 19vw, 17rem); }
+.menu-intro .year-mark { position: absolute; z-index: -1; right: var(--gutter); top: 50%; translate: 0 -50%; color: var(--ny-deep); font-size: clamp(7rem, 24vw - 3.6rem, 17rem); }
+.menu-intro .curve { z-index: -2; } /* behind the year: over it, it looked crossed out */
 @media (max-width: 700px) { .menu-intro .year-mark { right: -1.5rem; color: var(--ny-abyss); } }
 
-/* Prize ticket: a tear-off stub with the year on top, a dashed line and a notch on each side. */
-.is-new-year .spin-ticket { padding-top: 0; }
-.is-new-year .spin-greeting[data-season="new-year"] { position: relative; display: grid; justify-items: center; gap: var(--space-3xs); margin: 0 calc(-1 * var(--space-md)) var(--space-md); padding: var(--space-sm); border-bottom: 2px dashed var(--carbon); border-radius: var(--radius) var(--radius) 0 0; background: var(--ny-aqua); font-weight: 700; }
-.spin-greeting .year-mark { font-size: 3.5rem; }
-.is-new-year .spin-greeting::before, .is-new-year .spin-greeting::after { content: ""; position: absolute; bottom: -.7rem; left: -.65rem; width: 1.3rem; aspect-ratio: 1; border-radius: 50%; background: var(--carbon); }
-.is-new-year .spin-greeting::after { left: auto; right: -.65rem; }
-@media (max-width: 700px) { .is-new-year .spin-greeting[data-season="new-year"] { margin-inline: calc(-1 * var(--space-sm)); } }
+/* The chosen form shows its temperature: Aqua is iced, Crema is hot. The chosen filter is Aqua, like
+   the homepage's button. */
+.is-new-year .drink-forms button[aria-pressed="true"] { border-color: var(--ny-aqua); background: var(--ny-aqua); }
+.is-new-year .drink-forms button[data-form="hot"][aria-pressed="true"] { border-color: var(--ny-crema); background: var(--ny-crema); }
+.is-new-year .menu-filters a[aria-current] { border-color: var(--ny-aqua); background: var(--ny-aqua); }
+
+/* The prize: a paper sleeve on the hero's cup (sleevePrize in seasons.js), the rest beside it. */
+.is-new-year .spin-ticket { position: relative; display: grid; justify-items: center; gap: var(--space-md); width: 100%; padding: 0; background: none; }
+.is-new-year .spin-ticket[hidden] { display: none; }
+.prize-cup { position: relative; width: min(68vw, 17rem); }
+.prize-cup img { display: block; width: 100%; height: auto; }
+.prize-cup canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prize-sleeve { filter: drop-shadow(0 .125rem .1875rem rgb(0 0 0 / .16)); }
+.is-new-year .spin-ticket h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* read out; the sleeve shows it */
+.prize-info { line-height: var(--leading-body); }
+.prize-info > p:nth-child(2) { color: var(--color-text); font-weight: 600; font-size: var(--text-lg); }
+@media (min-width: 901px) {
+  .is-new-year .spin-ticket { grid-template-columns: 23rem auto; justify-content: center; align-items: center; column-gap: clamp(var(--space-lg), 6vw, 6rem); }
+  .prize-cup { width: 100%; }
+  .prize-info { text-align: left; }
+  .prize-info .spin-ticket-menu { margin-inline: 0; }
+  .prize-info .spin-follow ul { justify-content: flex-start; }
+}
+/* spin.js moves focus here for screen readers; it is no control, so no ring around the whole prize. */
+.is-new-year .spin-ticket:focus-visible { outline: none; }
+/* Small screens: the menu button and TikTok side by side; "Follow us" is only read out. */
+@media (max-width: 900px) {
+  .prize-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: var(--space-sm); }
+  .prize-info > p { flex: 0 0 100%; }
+  .prize-info .spin-ticket-menu { margin-inline: 0; }
+  .prize-info .spin-follow { margin-top: var(--space-sm); padding-top: 0; border-top: 0; }
+  .prize-info .spin-follow ul { margin: 0; }
+  .prize-info .spin-follow > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* No fireworks once there is a prize: nothing moves behind the words staff read. */
+.is-new-year .spin-page:has(.spin-ticket:not([hidden])) .backdrop { display: none; }
+/* The sleeve is pushed on from below, as at the counter. It starts just low enough to stay on the cup. */
+@media (prefers-reduced-motion: no-preference) {
+  .prize-sleeve { animation: sleeve-on .6s var(--ease-settle) .3s both; }
+  /* Right after a spin (spin.js) the sleeve goes on as the cup lands, so the cup never stands there bare.
+     What staff need comes after that. */
+  .is-fresh .prize-sleeve { animation: sleeve-on .5s var(--ease-settle) .35s both; }
+  .is-fresh .prize-info { animation: info-in var(--duration-base) ease-out 1s both; }
+}
+@keyframes info-in { from { opacity: 0; } }
+/* Smaller at first: the cup is narrower there. */
+@keyframes sleeve-on { from { translate: 0 13.3%; scale: .935; opacity: 0; } 25% { opacity: 1; } }

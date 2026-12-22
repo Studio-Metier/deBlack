@@ -9,12 +9,12 @@ const ODDS = { 10: 50, 15: 30, 30: 12, 40: 4, 50: 2, 60: 1, 70: 0.7, 80: 0.3 };
 // The ticket's words, in the page's language (Khmer on /km/spin/).
 const KHMER = document.documentElement.lang === 'km';
 const TEXT = KHMER ? {
-  prize: percent => `បញ្ចុះ ${percent}% លើភេសជ្ជៈមួយកែវ`,
+  prize: percent => `បញ្ចុះ <strong>${percent}%</strong> លើភេសជ្ជៈមួយកែវ`,
   valid: (date, time) => `ប្រើបានថ្ងៃនេះ ${date} រហូតដល់ម៉ោង ${time}`,
   closed: 'យើងបិទហើយសម្រាប់ថ្ងៃនេះ។ ត្រឡប់មកបង្វិលវិញនៅថ្ងៃស្អែក។',
   period: hours => hours < 12 ? 'ព្រឹក' : hours < 17 ? 'រសៀល' : 'ល្ងាច'
 } : {
-  prize: percent => `${percent}% off one drink`,
+  prize: percent => `<strong>${percent}%</strong> off one drink`,
   valid: (date, time) => `Valid today, ${date}, until ${time}`,
   closed: 'We’re closed for today. Come back tomorrow to spin.',
   period: hours => hours < 12 ? 'AM' : 'PM'
@@ -23,6 +23,7 @@ const TEXT = KHMER ? {
 const STORAGE_KEY = 'deblack.spin';
 const CLOSING_TIME = '18:30';
 const SPIN_MS = 4500;
+const HOLD_MS = 800; // New Year: the prize stays lit on the wheel this long before the cup comes
 const SLICE_ANGLE = 360 / SLICES.length;
 
 const wheel = document.querySelector('.wheel-face');
@@ -161,6 +162,11 @@ function setClock(time) {
   clockParts.period.textContent = TEXT.period(hours);
 }
 
+// The prize's slice turns white and the others fade; no slice, no light.
+function lightSlice(winner) {
+  wheel.querySelectorAll('.wheel-slice').forEach((slice, index) => slice.classList.toggle('is-winner', index === winner));
+}
+
 function render() {
   if (spinning) return;
   const { date, time } = now();
@@ -168,9 +174,7 @@ function render() {
   const today = spin?.date === date ? spin : null;
   const closed = time >= CLOSING_TIME;
 
-  wheel.querySelectorAll('.wheel-slice').forEach((slice, index) => {
-    slice.classList.toggle('is-winner', !closed && today?.slice === index);
-  });
+  lightSlice(closed ? undefined : today?.slice);
   // The wheel is the spin button; it says so ("SPIN" on the hub, a nudge now and then) while a spin is free.
   const ready = !closed && !today;
   wheelBox.disabled = !ready;
@@ -183,7 +187,9 @@ function render() {
 
   if (!ticket.hidden) {
     turnTo(today.slice, 0);
-    ticket.querySelector('h2').textContent = TEXT.prize(SLICES[today.slice]);
+    const prize = TEXT.prize(SLICES[today.slice]);
+    const heading = ticket.querySelector('h2');
+    if (heading.innerHTML !== prize) heading.innerHTML = prize;
     ticket.querySelector('.spin-validity').textContent = TEXT.valid(formatDate(today.date), formatTime(CLOSING_TIME));
     setClock(time);
   }
@@ -205,7 +211,12 @@ wheelBox.addEventListener('click', () => {
   turnTo(slice, 6);
   if (animate) tickPointer();
 
-  setTimeout(() => {
+  // New Year's cup takes its time, about 2s in all: the lit slice, the cup, its
+  // printed sleeve, then the rest (.is-fresh in seasons.css). Only right after a spin: opening the page again shows the prize quickly.
+  const slow = animate && document.documentElement.classList.contains('is-new-year');
+  ticket.classList.toggle('is-fresh', slow);
+
+  const showPrize = () => {
     spinning = false;
     wheel.style.transition = '';
     const before = wheelBox.getBoundingClientRect();
@@ -213,17 +224,22 @@ wheelBox.addEventListener('click', () => {
     if (ticket.hidden) return;
     if (animate) {
       // First the wheel slides down and shrinks into its new place below the ticket,
-      // then the ticket lands above it like a stamp. About 0.4s in all, no bounce.
+      // then the ticket lands above it like a stamp. About 0.4s, no bounce.
       const after = wheelBox.getBoundingClientRect();
       const scale = before.width / after.width;
       wheelBox.animate([
         { transformOrigin: 'top left', transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${scale})` },
         { transformOrigin: 'top left', transform: 'none' }
-      ], { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+      ], { duration: slow ? 400 : 300, easing: 'cubic-bezier(.4, 0, .2, 1)' });
       ticket.animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: 200, easing: SETTLE, fill: 'backwards' });
     }
     ticket.focus({ preventScroll: true });
     ticket.scrollIntoView({ block: 'nearest', behavior: animate ? 'smooth' : 'instant' });
+  };
+  setTimeout(() => {
+    lightSlice(slice);
+    if (slow) setTimeout(showPrize, HOLD_MS);
+    else showPrize();
   }, animate ? SPIN_MS : 0);
 });
 
