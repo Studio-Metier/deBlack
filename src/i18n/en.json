@@ -52,6 +52,7 @@
   "menu.blend": "Smoothie &amp; Frappe",
   "menu.soda": "Soda",
   "menu.search": "Search drinks",
+  "menu.searchClear": "Clear search",
   "menu.emptyTitle": "No drinks found",
   "menu.emptyText": "Try a different drink or clear the filters.",
   "menu.clear": "Clear filters",

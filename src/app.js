@@ -107,6 +107,11 @@ if (menu) {
     clearTimeout(typing);
     typing = setTimeout(updateMenu, input.value ? 400 : 0);
   });
+  search.querySelector('.menu-search-clear').addEventListener('click', () => {
+    input.value = '';
+    updateMenu();
+    input.focus();
+  });
   input.addEventListener('keydown', event => {
     if (event.key !== 'Enter') return;
     event.preventDefault();

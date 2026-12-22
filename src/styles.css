@@ -374,6 +374,12 @@ button { cursor: pointer; }
 .menu-search svg { width: 1.35rem; flex-shrink: 0; fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-linecap: round; }
 .menu-search input { width: 12rem; min-height: var(--control); padding: .4rem 0; border: 0; outline: 0; background: transparent; color: var(--color-text); }
 .menu-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.menu-search label { display: flex; }
+/* Our own clear button: phones have none, and only some computers do. It shows once something is typed. */
+.menu-search input::-webkit-search-cancel-button { display: none; }
+.menu-search-clear { display: grid; place-items: center; flex-shrink: 0; width: var(--control); height: var(--control); margin-right: calc(-1 * var(--space-xs)); padding: 0; border: 0; background: none; cursor: pointer; }
+.menu-search-clear:focus-visible { outline-offset: -.375rem; }
+.menu-search input:placeholder-shown + .menu-search-clear { visibility: hidden; }
 
 /* Menu row: a drink and its price. In a link list, the whole row is the link. */
 .menu-drink { display: flex; align-items: center; min-width: 0; gap: var(--space-xs); min-height: 3.5rem; padding: var(--space-2xs) .1rem; border-bottom: 1px solid var(--color-line); }
@@ -781,7 +787,7 @@ h3 .name-en { display: block; white-space: normal; margin-top: .2em; color: var(
 
 .menu-intro { background: var(--color-bg-deep); }
 .menu-intro-inner { padding-block: var(--space-xl) var(--space-lg); }
-.menu-search input { width: 14rem; }
+.menu-search input { width: 11.5rem; }
 
 /* Filters and search share one bar, pinned to the top while the menu scrolls. */
 .menu-controls { position: sticky; top: 0; z-index: 3; border-block: 1px solid var(--color-line); background: var(--color-surface); }

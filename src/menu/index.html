@@ -40,11 +40,14 @@
           <a href="#blend" data-category="blend">{{menu.blend}}</a>
           <a href="#soda" data-category="soda">{{menu.soda}}</a>
         </nav>
-        <label class="menu-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
-          <span class="visually-hidden">{{menu.search}}</span>
-          <input type="search" placeholder="{{menu.search}}" spellcheck="false">
-        </label>
+        <div class="menu-search">
+          <label for="menu-search-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+            <span class="visually-hidden">{{menu.search}}</span>
+          </label>
+          <input id="menu-search-input" type="search" placeholder="{{menu.search}}" spellcheck="false">
+          <button class="menu-search-clear" type="button" aria-label="{{menu.searchClear}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+        </div>
       </div>
     </div>
 

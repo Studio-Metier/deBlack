@@ -114,7 +114,7 @@
 .curve-out { stop-color: var(--ny-crema); }
 .hero-year { grid-column: 1; grid-row: 2; align-self: start; justify-self: end; margin-top: max(1.5rem, 9rem - 8vw); margin-right: var(--beside); color: var(--ny-aqua); font: 700 min(27.8vw - 10rem, 13.5rem) / 1 var(--font-display); pointer-events: none; }
 .hero-year.is-end { grid-column: 3; justify-self: start; margin-right: 0; margin-left: var(--beside); }
-:lang(km) .hero-year { font-size: min(21vw - 7.4rem, 11rem); } /* Khmer digits are wider */
+:lang(km) .hero-year { font-size: min(22.3vw - 7.8rem, 11.7rem); font-weight: 500; } /* Khmer digits are wider, and too heavy in bold (the owner's call) */
 /* The hours and address stack, so the curve doesn't cross the street. */
 @media (min-width: 901px) {
   .is-new-year .hero-facts { flex-direction: column; gap: var(--space-sm); }
@@ -125,7 +125,7 @@
   .is-new-year .hero-cups { margin-top: 2.25rem; }
   .hero-year, .hero-year.is-end { grid-column: 1; grid-row: 3; align-self: center; justify-self: start; margin: 0; font-size: clamp(2.5rem, 12.5vw, 8rem); }
   .hero-year.is-end { justify-self: end; margin-right: -.7rem; }
-  :lang(km) .hero-year { font-size: clamp(2rem, 10vw, 6rem); }
+  :lang(km) .hero-year { font-size: clamp(2.1rem, 10.6vw, 6.4rem); }
 }
 /* A digit that changes: last year's lies over it, one line up, cut off. */
 .year-roll { display: inline-block; position: relative; clip-path: inset(0 -.1em); }
@@ -148,12 +148,34 @@
 @keyframes year-out { from { translate: 0; } }
 @keyframes year-in { from { translate: 0 100%; } }
 
-/* Menu: the year, large and dark, behind the title and cut off by its strip. Only the new digit is lit;
-   it rolls in soon after the page opens. */
-.is-new-year .menu-intro { position: relative; isolation: isolate; overflow: hidden; }
-.menu-intro .year-mark { position: absolute; z-index: -1; right: var(--gutter); top: 50%; translate: 0 -50%; color: var(--ny-abyss); font-size: clamp(min(7rem, 28vw), 24vw - 3.6rem, 17rem); }
+/* Menu: the year fills the title strip, large, dark and whole: nothing may cut it but the title, which
+   stands on the digits' own line, in front of their foot (the owner's call). The title keeps its usual size
+   on phones and is larger from about 630px. Only the new digit is lit; it rolls in soon after the page
+   opens. --year is the digits' size, --year-tall their height for that size, --room the space above and
+   below them. On phones the year is as wide as the page, and the title would hide too much of it: there the
+   title stands lower and the digits behind it are lighter (the owner's call). */
+.is-new-year .menu-intro { --year: min(36.5vw, max(9.5rem, 30vw - 4.4rem), 21rem); --year-tall: .715; --room: clamp(1.1rem, 3vw, 1.6rem); --display-1: min(max(2.4rem, 1.6rem + 4.2vw, 7vw + .5rem), 7rem); position: relative; isolation: isolate; overflow: hidden; }
+.is-new-year:lang(km) .menu-intro { --year: min(30.8vw, max(8.25rem, 26vw - 2.8rem), 19rem); --year-tall: .67; } /* wider digits */
+.is-new-year:lang(km) .menu-intro h1 { font-weight: 600; } /* bold Khmer is too heavy this large; the year is lighter still, so the title stands in front (the owner's call) */
+.is-new-year:lang(km) .menu-intro .year-mark { font-weight: 500; }
+.is-new-year .menu-intro-inner { display: flex; align-items: flex-end; min-height: calc(var(--year) * var(--year-tall) + 2 * var(--room)); padding-block: 0 calc(var(--room) - .113 * var(--display-1)); } /* less the room under the title's letters */
+.menu-intro .year-mark { position: absolute; z-index: -1; right: max(var(--gutter), (100% - var(--content-width)) / 2); top: var(--room); margin-top: -.115em; color: var(--ny-abyss); font-size: var(--year); white-space: nowrap; }
+:lang(km) .menu-intro .year-mark { margin-top: -.165em; }
 .menu-intro .year-next { color: var(--ny-aqua); }
+@media (max-width: 700px) {
+  .is-new-year .menu-intro-inner { min-height: calc(var(--year) * (var(--year-tall) + .05) + 2 * var(--room)); }
+  .is-new-year:lang(km) .menu-intro-inner { min-height: calc(var(--year) * (var(--year-tall) + .12) + 2 * var(--room)); } /* taller letters */
+  .menu-intro .year-mark { color: var(--ny-deep); }
+}
 .menu-intro .year-roll span { animation-delay: .5s; }
+/* While the page scrolls the year moves up faster than its strip and slips behind the header's line;
+   scrolling back brings it down again (the owner's call). Tied to the scroll, like the hero's cup. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .menu-intro .year-mark { animation: year-lift linear both; animation-timeline: scroll(root); animation-range: 0 calc(1.15 * var(--year)); }
+  }
+}
+@keyframes year-lift { to { transform: translateY(-.6em); } }
 
 /* The chosen form shows its temperature: Aqua is iced, Crema is hot. The chosen filter is Aqua, like
    the homepage's button. */
