@@ -43,7 +43,6 @@
       } else {
         showYear();
         drawCurve();
-        drawMenuCurve();
         sleevePrize();
         document.querySelectorAll(FIREWORKS_IN).forEach(fireworks);
       }
@@ -64,7 +63,7 @@
 
   // New Year: the year, in December the one about to start. In the hero half of it stands on each side
   // of the cup; on the menu title it is in one piece. Khmer pages use Khmer digits.
-  // The hero opens on last year: each digit that changes rolls over (seasons.css), 2026 to 2027.
+  // Both open on last year: each digit that changes rolls over (seasons.css), 2026 to 2027.
   function showYear() {
     const number = Number(parts.year) + (parts.month === '12' ? 1 : 0);
     const write = n => document.documentElement.lang === 'km' ? String(n).replace(/\d/g, digit => '០១២៣៤៥៦៧៨៩'[digit]) : String(n);
@@ -72,7 +71,7 @@
     const last = write(number - 1);
     const digits = [...year].map((digit, i) => digit === last[i] ? digit
       : `<span class="year-roll"><span class="year-last">${last[i]}</span><span class="year-next">${digit}</span></span>`);
-    const mark = `<span class="year-mark" aria-hidden="true">${year}</span>`;
+    const mark = `<span class="year-mark" aria-hidden="true">${digits.join('')}</span>`;
     document.querySelector('.menu-intro')?.insertAdjacentHTML('beforeend', mark);
     document.querySelector('.hero-inner')?.insertAdjacentHTML('beforeend',
       `<span class="hero-year" aria-hidden="true">${digits.slice(0, 2).join('')}</span><span class="hero-year is-end" aria-hidden="true">${digits.slice(2).join('')}</span>`);
@@ -136,31 +135,6 @@
         drawnAt = at;
       });
     }, { passive: true });
-  }
-
-  // The same curve in the menu's title strip: it dips after the title, climbs behind the year and
-  // out of the strip's top corner. Drawn once on arrival; it doesn't move with the page.
-  function drawMenuCurve() {
-    const strip = document.querySelector('.menu-intro');
-    if (!strip) return;
-    const ink = penStroke(strip);
-    const words = document.createRange();
-    words.selectNodeContents(strip.querySelector('h1'));
-    new ResizeObserver(() => {
-      const box = strip.getBoundingClientRect();
-      const start = words.getBoundingClientRect().right - box.left + box.height * .16;
-      const end = box.width;
-      const room = end - start;
-      const tall = box.height;
-      const turn = [start + room * .16, tall * .8];
-      const climb = [start + room * .62, tall * .4];
-      const slope = [room * .16, tall * -.17];
-      ink([
-        [[start, tall * .3], [start, tall * .6], [start + room * .06, tall * .8], turn],
-        [turn, [start + room * .32, tall * .8], [climb[0] - slope[0], climb[1] - slope[1]], climb],
-        [climb, [climb[0] + slope[0], climb[1] + slope[1]], [end - room * .08, tall * .05], [end + tall * .1, tall * -.2]]
-      ], tall * .13, [start + room * .3, start + room * .5]);
-    }).observe(strip);
   }
 
   // The spin page's prize: no ticket, but the hero's cup with a paper sleeve that has the logo and the

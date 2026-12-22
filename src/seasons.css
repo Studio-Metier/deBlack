@@ -148,11 +148,12 @@
 @keyframes year-out { from { translate: 0; } }
 @keyframes year-in { from { translate: 0 100%; } }
 
-/* Menu: the year, large and dark, behind the title and cut off by its strip. */
+/* Menu: the year, large and dark, behind the title and cut off by its strip. Only the new digit is lit;
+   it rolls in soon after the page opens. */
 .is-new-year .menu-intro { position: relative; isolation: isolate; overflow: hidden; }
-.menu-intro .year-mark { position: absolute; z-index: -1; right: var(--gutter); top: 50%; translate: 0 -50%; color: var(--ny-deep); font-size: clamp(7rem, 24vw - 3.6rem, 17rem); }
-.menu-intro .curve { z-index: -2; } /* behind the year: over it, it looked crossed out */
-@media (max-width: 700px) { .menu-intro .year-mark { right: -1.5rem; color: var(--ny-abyss); } }
+.menu-intro .year-mark { position: absolute; z-index: -1; right: var(--gutter); top: 50%; translate: 0 -50%; color: var(--ny-abyss); font-size: clamp(min(7rem, 28vw), 24vw - 3.6rem, 17rem); }
+.menu-intro .year-next { color: var(--ny-aqua); }
+.menu-intro .year-roll span { animation-delay: .5s; }
 
 /* The chosen form shows its temperature: Aqua is iced, Crema is hot. The chosen filter is Aqua, like
    the homepage's button. */
